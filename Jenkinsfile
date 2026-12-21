@@ -15,19 +15,19 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat '/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 app.py'
+                sh '/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 app.py'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat "/Users/diganthk/.docker/bin/docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
+                sh "/Users/diganthk/.docker/bin/docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat "/Users/diganthk/.docker/bin/docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+                sh "/Users/diganthk/.docker/bin/docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
                
             }
         }
